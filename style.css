@@ -10,13 +10,19 @@
 }
 
 .large-image {
-    width: 80%; /* ความกว้าง 70% ของคอนเทนเนอร์ */
+    width: 95%; /* ความกว้าง 70% ของคอนเทนเนอร์ */
     height: auto; /* ปรับความสูงให้เหมาะสม */
     object-fit: cover; /* ควบคุมให้ภาพครอบคลุมพื้นที่ทั้งหมดของกล่องโดยไม่บิดเบือน */
     max-width: 100%; /* ไม่ให้ภาพกว้างเกินขนาดคอนเทนเนอร์ */
     border-radius: 10px; /* ทำมุมโค้งให้กับภาพ */
 }
-
+.custom-select-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+  
+}
 
  .custom-select {
     width: 85%; /* ปรับให้กว้างน้อยลงจาก 90% */
