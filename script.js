@@ -48,6 +48,13 @@ function checkUserInSheet(userId) {
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json())  // แปลงการตอบกลับเป็น JSON
     .then(data => {
+      console.log(data);
+      if (!data || data.length === 0 ) {
+        alert("have");
+      }
+      else{
+         alert("not have");
+      }
       if (data.message === "User not found") {
         alert("User not found in the Google Sheet.");
       } else {
