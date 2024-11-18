@@ -11,17 +11,31 @@
 <body>
   <h3>Welcome, <span id="userName">Guest</span>!</h3>
   <p>Your User ID: <span id="userId">Unknown</span></p>
-  <p>Your User ID: <span id="userId">Unknown</span></p>
- <button type="button" id="abc" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Default</button>
+  <p>Your total: <span id="usertotal"></span></p>
+<!--  <button type="button" id="abc" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Default</button> -->
   
   <script>
 window.onload = function() {
   liff.init({ liffId: "2006584648-EWZyxD4p" }, function() {
     if (liff.isLoggedIn()) {
       const x = document.getElementById("abc");
-      x.onclick = function() {
-        profile();
-      };
+      // x.onclick = function() {
+      //   profile();
+      // };
+      // profile();
+      liff.getProfile()
+        .then((profile) => {
+          const userId = profile.userId;
+          const name = profile.displayName;
+      // document.getElementById("userId").innerText = userId;
+      // document.getElementById("userName").innerText = name;
+
+      // เรียกฟังก์ชันตรวจสอบ userId ใน Google Sheets
+      checkUserInSheet(userId);
+    })
+    .catch((err) => {
+      console.log("error", err);
+    });
     } else {
       liff.login();
     }
@@ -33,8 +47,8 @@ function profile() {
     .then((profile) => {
       const userId = profile.userId;
       const name = profile.displayName;
-      document.getElementById("userId").innerText = userId;
-      document.getElementById("userName").innerText = name;
+      // document.getElementById("userId").innerText = userId;
+      // document.getElementById("userName").innerText = name;
 
       // เรียกฟังก์ชันตรวจสอบ userId ใน Google Sheets
       checkUserInSheet(userId);
@@ -45,7 +59,7 @@ function profile() {
 }
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'YOUR_GOOGLE_APPS_SCRIPT_URL';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbxHMOqxxRyI8EMoSkLeOSuec4h8RIDjAW1yeKOhBYAbkbfSadOCepcMzEPzLeIA04A98Q/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
 
   // ส่งคำขอไปยัง Google Apps Script พร้อม userId
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
@@ -55,13 +69,15 @@ function checkUserInSheet(userId) {
         alert("User not found in the Google Sheet.");
       } else {
         // ดึงข้อมูลจาก Google Sheets ที่ได้รับ
+        const userId = data.userId;
         const userName = data.name;
         const usertotal = data.total;
         
         // แสดงผลข้อมูล
+        document.getElementById("userId").innerText = userId;
         document.getElementById("userName").innerText = userName;
         document.getElementById("usertotal").innerText = usertotal;
-        alert(`User found: ${userName}, total: ${usertotal}`);
+        // alert(`User found: ${userName}, total: ${usertotal}`);
       }
     })
     .catch(err => {
