@@ -12,14 +12,33 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<!--   <h3>Welcome, <span id="userName">Guest</span>!</h3> -->
-  <p>Your User ID: <span id="userId">Unknown</span></p>
-<!--   <p>Your total: <span id="usertotal"></span></p> -->
+<body onload="activeShowpage()">
+
+<div id="preLoader" aria-label="Orange and tan hamster running in a metal wheel" role="img" class="wheel-and-hamster">
+	<div class="wheel"></div>
+	<div class="hamster">
+		<div class="hamster__body">
+			<div class="hamster__head">
+				<div class="hamster__ear"></div>
+				<div class="hamster__eye"></div>
+				<div class="hamster__nose"></div>
+			</div>
+			<div class="hamster__limb hamster__limb--fr"></div>
+			<div class="hamster__limb hamster__limb--fl"></div>
+			<div class="hamster__limb hamster__limb--br"></div>
+			<div class="hamster__limb hamster__limb--bl"></div>
+			<div class="hamster__tail"></div>
+		</div>
+	</div>
+	<div class="spoke"></div>
+</div>
+<div id="pageContent" class="content fadecontent">
   <div class="text-center">
-      <h1 class="display-4" id="hello" style="font-size: 60px;"></h1>
-      <h1 id="userName" style="font-size: 55px;"></h1>
-      <h1 class="text-primary" id="usertotal" style="font-size: 55px;"></h1>
+        <p>Your User ID: <span id="userId">Unknown</span></p>
+        <h1 class="display-4" id="hello" style="font-size: 60px;"></h1>
+        <h1 id="userName" style="font-size: 55px;"></h1>
+        <h1 class="text-primary" id="usertotal" style="font-size: 55px;"></h1>
   </div>
+</div>
 </body>
 </html>
