@@ -54,11 +54,31 @@
     const name = profile.displayName;
     document.getElementById("userId").innerText = userId;
     document.getElementById("userName").innerText = name;
+    sendUserIdToGoogleScript(userId); 
   })
   .catch((err) => {
     console.log("error", err);
   });
     }
+    function sendUserIdToGoogleScript(userId) {
+  fetch('https://script.google.com/macros/s/AKfycbzDN-8eZ2U3Ne9VH1YJQDgxUitZMeItnCxVylneLcEcHHOqZymGJpJVbUa1InmwNPaYPw/exec', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ userId: userId }),
+  })
+  .then(response => response.text())
+  .then(data => {
+    console.log('Server Response:', data);
+    // แสดงผลการตอบกลับจาก Google Apps Script
+    alert(data); 
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
   </script>
 </body>
 </html>
