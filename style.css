@@ -16,13 +16,16 @@
     max-width: 100%; /* ไม่ให้ภาพกว้างเกินขนาดคอนเทนเนอร์ */
     border-radius: 10px; /* ทำมุมโค้งให้กับภาพ */
 }
+
 .custom-select-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    height: 100%;
-  
+    align-items: center;  /* จัดตำแหน่งในแนวนอนให้อยู่กลาง */
+    justify-content: center;  /* จัดตำแหน่งในแนวตั้งให้อยู่กลาง */
+    height: 100%;  /* ให้ความสูงเต็มพื้นที่ของคอนเทนเนอร์ */
+    
 }
+
 
  .custom-select {
     width:75%; /* ปรับให้กว้างน้อยลงจาก 90% */
