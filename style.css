@@ -6,41 +6,79 @@
             width: 50%; /* ความกว้างเต็มคอนเทนเนอร์ */
             height: auto; /* ปรับความสูงให้เหมาะสม */
         }
-     .custom-select {
-    width: 180px; /* ปรับความกว้าง */
-    height: 120px; /* ปรับความสูง */
-    font-size: 55px; /* ปรับขนาดฟอนต์ */
-    background-color: #1a1a1a; /* เปลี่ยนสีพื้นหลัง */
-    color: white; /* เปลี่ยนสีข้อความ */
-    border: 2px solid #fff; /* เปลี่ยนสีกรอบ */
-    border-radius: 50px; /* ทำมุมกรอบให้มน */
-    padding: 10px;
-    position: relative; /* สำหรับการวางลูกศร */
-    appearance: none; /* ซ่อนลูกศรเดิม */
-    -webkit-appearance: none; /* ซ่อนลูกศรใน Safari */
-    -moz-appearance: none; /* ซ่อนลูกศรใน Firefox */
-    background-image: linear-gradient(145deg, #5b42f3, #af40ff); /* เพิ่มสีไล่ระดับ */
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ดูมีมิติ */
-    transition: all 0.3s ease-in-out; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+ .custom-select {
+    width: 85%; /* ปรับให้กว้างน้อยลงจาก 90% */
+    max-width: 160px; /* จำกัดความกว้างสูงสุด */
+    height: 50px; /* ปรับความสูง */
+    font-size: 20px; /* ปรับขนาดฟอนต์ */
+    background-color: #1a1a1a;
+    color: white;
+    border: 2px solid #fff;
+    border-radius: 25px;
+    padding: 5px 10px; /* ปรับ Padding */
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: linear-gradient(145deg, #5b42f3, #af40ff);
+    box-shadow: 0 2.5px 7.5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    text-align: center; /* ทำให้ตัวเลือก (option) อยู่ตรงกลาง */
 }
 
 /* สไตล์ของลูกศร */
 .custom-select::after {
-    content: '\25BC'; /* ใช้ตัวอักษร Unicode สำหรับลูกศรลง */
-    font-size: 10px;
-    color: white; /* เปลี่ยนสีลูกศร */
+    content: '\25BC';
+    font-size: 15px;
+    color: white;
     position: absolute;
-    right: 15px; /* ตั้งตำแหน่งลูกศรทางขวา */
+    right: 10px;
     top: 50%;
-    transform: translateY(-50%); /* จัดตำแหน่งให้อยู่กลาง */
+    transform: translateY(-50%);
 }
 
 /* สไตล์เมื่อ Hover */
 .custom-select:hover {
-    background-color: #333; /* เปลี่ยนสีพื้นหลังเมื่อ Hover */
-    border-color: #5b42f3; /* เปลี่ยนกรอบเมื่อ Hover */
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* เพิ่มเงาเมื่อ Hover */
+    background-color: #333;
+    border-color: #5b42f3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
+
+/* การจัดตำแหน่ง option ให้อยู่กลาง */
+.custom-select option {
+    text-align: center; /* จัดตำแหน่งข้อความในตัวเลือก */
+    background-color: #1a1a1a; /* ใช้สีพื้นหลังเดียวกัน */
+    color: white; /* ใช้สีข้อความเดียวกัน */
+}
+
+/* @media queries สำหรับขนาดหน้าจอที่เล็ก */
+@media (max-width: 767px) {
+    .custom-select {
+        font-size: 16px; /* ลดขนาดฟอนต์ในมือถือ */
+        height: 40px; /* ปรับความสูง */
+        padding: 5px 8px; /* ลด padding */
+        max-width: 150px; /* จำกัดความกว้าง */
+    }
+
+    .custom-select::after {
+        font-size: 14px; /* ลดขนาดลูกศรในมือถือ */
+    }
+}
+
+@media (max-width: 480px) {
+    .custom-select {
+        font-size: 14px; /* ลดขนาดฟอนต์ในมือถือขนาดเล็ก */
+        height: 35px; /* ลดความสูง */
+        padding: 5px; /* ลด padding */
+        max-width: 130px; /* จำกัดความกว้าง */
+    }
+
+    .custom-select::after {
+        font-size: 12px; /* ลดขนาดลูกศรในมือถือขนาดเล็ก */
+    }
+}
+
+
 
             
         .b button {
