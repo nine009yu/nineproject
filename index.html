@@ -57,7 +57,7 @@
         document.getElementById("userName").innerText = name;
 
         // ส่งข้อมูลไปยัง Google Apps Script เพื่อตรวจสอบ userId
-        fetch("YOUR_WEB_APP_URL", {
+        fetch("https://script.google.com/macros/s/AKfycbyIjPYUI88D4IZcMV5CIvkAzR5MzBW9Un7S3kPRufGUyt7-3N3km_7K_YqHlP4YtYE3Wg/exec", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ userId: userId }),
