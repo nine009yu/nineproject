@@ -35,8 +35,10 @@ function checkUserInSheet(userId) {
     .then(response => response.text())
     .then(data => {
       if (data === "User found") {
+        console.log("User found in the Google Sheet!")
         alert("User found in the Google Sheet!");
       } else {
+        console.log("User not found in the Google Sheet.")
         alert("User not found in the Google Sheet.");
       }
     })

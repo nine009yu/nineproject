@@ -11,54 +11,63 @@
 <body>
   <h3>Welcome, <span id="userName">Guest</span>!</h3>
   <p>Your User ID: <span id="userId">Unknown</span></p>
+  <p>Your User ID: <span id="userId">Unknown</span></p>
  <button type="button" id="abc" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Default</button>
   
   <script>
-    window.onload = function(){
-      liff.init({liffId: "2006584648-EWZyxD4p"},function(){
-        liff.ready.then(() => {
-  if (liff.isLoggedIn()) {
-    const x=document.getElementById("abc");
-    x.onclick=()=>{
-      profile()
+window.onload = function() {
+  liff.init({ liffId: "2006584648-EWZyxD4p" }, function() {
+    if (liff.isLoggedIn()) {
+      const x = document.getElementById("abc");
+      x.onclick = function() {
+        profile();
+      };
+    } else {
+      liff.login();
     }
-    
-}else{
-  liff.login();
+  });
 }
 
-});
-      })
-    }
-    
-    function sendmessage(){
-      liff
-  .sendMessages([
-    {
-      type: "text",
-      text: "Hello, nine!",
-    },
-  ])
-  .then(() => {
-   liff.closeWindow();
-  })
-  .catch((err) => {
-    console.log("error", err);
-  });
-    }
-     function profile(){
-      liff
-  .getProfile()
-  .then((profile) => {
-    const userId = profile.userId;
-    const name = profile.displayName;
-    document.getElementById("userId").innerText = userId;
-    document.getElementById("userName").innerText = name;
-  })
-  .catch((err) => {
-    console.log("error", err);
-  });
-    }
+function profile() {
+  liff.getProfile()
+    .then((profile) => {
+      const userId = profile.userId;
+      const name = profile.displayName;
+      document.getElementById("userId").innerText = userId;
+      document.getElementById("userName").innerText = name;
+
+      // เรียกฟังก์ชันตรวจสอบ userId ใน Google Sheets
+      checkUserInSheet(userId);
+    })
+    .catch((err) => {
+      console.log("error", err);
+    });
+}
+
+function checkUserInSheet(userId) {
+  const googleAppsScriptUrl = 'YOUR_GOOGLE_APPS_SCRIPT_URL';  // ใส่ URL ของ Web App ที่คุณสร้าง
+
+  // ส่งคำขอไปยัง Google Apps Script พร้อม userId
+  fetch(`${googleAppsScriptUrl}?userId=${userId}`)
+    .then(response => response.json())  // แปลงการตอบกลับเป็น JSON
+    .then(data => {
+      if (data.message === "User not found") {
+        alert("User not found in the Google Sheet.");
+      } else {
+        // ดึงข้อมูลจาก Google Sheets ที่ได้รับ
+        const userName = data.name;
+        const usertotal = data.total;
+        
+        // แสดงผลข้อมูล
+        document.getElementById("userName").innerText = userName;
+        document.getElementById("usertotal").innerText = usertotal;
+        alert(`User found: ${userName}, total: ${usertotal}`);
+      }
+    })
+    .catch(err => {
+      console.log("Error:", err);
+    });
+}
 
 
   </script>
