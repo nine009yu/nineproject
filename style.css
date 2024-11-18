@@ -3,7 +3,7 @@
           display:none;
         }
         .large-image {
-            width: 90%; /* ความกว้างเต็มคอนเทนเนอร์ */
+            width: 50%; /* ความกว้างเต็มคอนเทนเนอร์ */
             height: auto; /* ปรับความสูงให้เหมาะสม */
         }
      .custom-select {
@@ -27,7 +27,7 @@
 /* สไตล์ของลูกศร */
 .custom-select::after {
     content: '\25BC'; /* ใช้ตัวอักษร Unicode สำหรับลูกศรลง */
-    font-size: 30px;
+    font-size: 10px;
     color: white; /* เปลี่ยนสีลูกศร */
     position: absolute;
     right: 15px; /* ตั้งตำแหน่งลูกศรทางขวา */
