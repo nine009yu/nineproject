@@ -7,6 +7,7 @@ window.onload = function() {
           const userId = profile.userId;
           const name = profile.displayName;
           checkUserInSheet(userId);
+          let content = setTimeout(showpage,3000);
     })
     .catch((err) => {
       console.log("error", err);
@@ -43,9 +44,6 @@ function checkUserInSheet(userId) {
     .catch(err => {
       console.log("Error:", err);
     });
-}
-function activeShowpage(){
-  let content = setTimeout(showpage,3000);
 }
 function showpage(){
   document.getElementById('preLoader').style.display='none';
