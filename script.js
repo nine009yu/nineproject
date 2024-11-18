@@ -33,9 +33,6 @@ function checkUserInSheet(userId) {
         const userId = data.userId;
         const userName = data.name;
         const usertotal = data.total;
-        document.getElementById("userId").innerText = userId;
-        // document.getElementById("userName").innerText = userName;
-        // document.getElementById("usertotal").innerText = usertotal;
         $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
         $('#userName').text('สวัสดี ' + userName);
         $('#usertotal').text('คุณมีคะแนน ' + usertotal);
