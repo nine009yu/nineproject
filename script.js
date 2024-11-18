@@ -25,7 +25,7 @@ function checkUserInSheet(userId) {
     .then(data => {
       console.log(data);
       if (!data || data.length === 0 ) {
-        alert("not have");
+        // alert("not have");
         
       }
       else{
@@ -33,11 +33,28 @@ function checkUserInSheet(userId) {
         const userName = data.name;
         const usertotal = data.total;
         document.getElementById("userId").innerText = userId;
-        document.getElementById("userName").innerText = userName;
-        document.getElementById("usertotal").innerText = usertotal;
+        // document.getElementById("userName").innerText = userName;
+        // document.getElementById("usertotal").innerText = usertotal;
+        $('#userName').text('สวัสดี ' + userName);
+        $('#usertotal').text('คุณมีคะแนน ' + usertotal);
       }
     })
     .catch(err => {
       console.log("Error:", err);
     });
+}
+function activeShowpage(){
+  let content = setTimeout(showpage,3000);
+}
+function showpage(){
+  document.getElementById('preLoader').style.display='none';
+  document.getElementById('pageContent').style.display='block';
+}
+function showload(){
+    document.getElementById('preLoader').style.display = 'block';
+    document.getElementById('pageContent').style.display = 'none';
+    setTimeout(function() {
+        document.getElementById('preLoader').style.display = 'none';
+        document.getElementById('pageContent').style.display = 'block';
+    }, 3000);
 }
