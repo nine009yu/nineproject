@@ -46,19 +46,32 @@
     console.log("error", err);
   });
     }
-     function profile(){
-      liff
-  .getProfile()
-  .then((profile) => {
-    const userId = profile.userId;
-    const name = profile.displayName;
-    document.getElementById("userId").innerText = userId;
-    document.getElementById("userName").innerText = name;
-  })
-  .catch((err) => {
-    console.log("error", err);
-  });
-    }
+    function profile() {
+    liff.getProfile()
+      .then((profile) => {
+        const userId = profile.userId;
+        const name = profile.displayName;
+
+        // แสดงผลใน HTML
+        document.getElementById("userId").innerText = userId;
+        document.getElementById("userName").innerText = name;
+
+        // ส่งข้อมูลไปยัง Google Apps Script เพื่อตรวจสอบ userId
+        fetch("YOUR_WEB_APP_URL", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: userId }),
+        })
+          .then((response) => response.text())
+          .then((data) => {
+            alert(data); // แสดงผลลัพธ์ว่า userId พบหรือไม่
+          })
+          .catch((error) => console.error("Error:", error));
+      })
+      .catch((err) => {
+        console.log("error", err);
+      });
+  }
   </script>
 </body>
 </html>
