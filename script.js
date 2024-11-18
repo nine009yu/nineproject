@@ -1,34 +1,40 @@
-/*
-  This is your site JavaScript code - you can add interactivity!
-*/
-
-// Print a message in the browser's dev tools console each time the page loads
-// Use your menus or right-click / control-click and choose "Inspect" > "Console"
-console.log("Hello 🌎");
-
-/* 
-Make the "Click me!" button move when the visitor clicks it:
-- First add the button to the page by following the steps in the TODO 🚧
-*/
-const btn = document.querySelector("button"); // Get the button from the page
-if (btn) { // Detect clicks on the button
-  btn.onclick = function () {
-    // The 'dipped' class in style.css changes the appearance on click
-    btn.classList.toggle("dipped");
-  };
+window.onload = function(){
+  liff.init({liffId: "2006584648-EWZyxD4p"}, function() {
+    if (liff.isLoggedIn()) {
+      const x = document.getElementById("abc");
+      x.onclick = function() {
+        profile();
+      };
+    } else {
+      liff.login();
+    }
+  });
 }
 
+function sendMessage() {
+  liff.sendMessages([
+    {
+      type: "text",
+      text: "Hello, nine!",
+    },
+  ])
+  .then(() => {
+    liff.closeWindow();
+  })
+  .catch((err) => {
+    console.log("error", err);
+  });
+}
 
-// ----- GLITCH STARTER PROJECT HELPER CODE -----
-
-// Open file when the link in the preview is clicked
-let goto = (file, line) => {
-  window.parent.postMessage(
-    { type: "glitch/go-to-line", payload: { filePath: file, line: line } }, "*"
-  );
-};
-// Get the file opening button from its class name
-const filer = document.querySelectorAll(".fileopener");
-filer.forEach((f) => {
-  f.onclick = () => { goto(f.dataset.file, f.dataset.line); };
-});
+function profile() {
+  liff.getProfile()
+  .then((profile) => {
+    const userId = profile.userId;
+    const name = profile.displayName;
+    document.getElementById("userId").innerText = userId;
+    document.getElementById("userName").innerText = name;
+  })
+  .catch((err) => {
+    console.log("error", err);
+  });
+}
