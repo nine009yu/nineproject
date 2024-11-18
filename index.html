@@ -9,6 +9,7 @@
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 </head>
 <body>
+  <h3>Welcome, <span id="userName">Guest</span>!</h3>
  <button type="button" id="abc" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Default</button>
   
   <script>
@@ -18,7 +19,7 @@
   if (liff.isLoggedIn()) {
     const x=document.getElementById("abc");
     x.onclick=()=>{
-      sendmessage()
+      profile()
     }
     
 }else{
@@ -39,6 +40,18 @@
   ])
   .then(() => {
    liff.closeWindow();
+  })
+  .catch((err) => {
+    console.log("error", err);
+  });
+    }
+     function profile(){
+      liff
+  .getProfile()
+  .then((profile) => {
+    const name = profile.displayName;
+    console.log(name);
+   document.getElementById("userName").innerText = name;
   })
   .catch((err) => {
     console.log("error", err);
