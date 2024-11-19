@@ -21,7 +21,7 @@ window.onload = function() {
 
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbx2JxGs_gbanuB1CT6oMrK9prxHy2ETBQiTPuCohC953D5x8vB5G7f9XzxMNJV6zSczDQ/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbxZMQuzWo-mm0ieRwuk4PCT8uir7Jy-QXb6hdNOVqesoA_xINBL2dAytU-y8BKjYrR8/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
@@ -70,13 +70,23 @@ function updateData(){
                     $('#select' + i).val(0); 
                 }
                 console.log(id,output);
-                fetch('https://script.google.com/macros/s/AKfycbx2JxGs_gbanuB1CT6oMrK9prxHy2ETBQiTPuCohC953D5x8vB5G7f9XzxMNJV6zSczDQ/exec', {
+                fetch('https://script.google.com/macros/s/AKfycbxZMQuzWo-mm0ieRwuk4PCT8uir7Jy-QXb6hdNOVqesoA_xINBL2dAytU-y8BKjYrR8/exec', {
                 method: 'POST',
                 body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
                 })    
               .then(response => response.json())
               .then(data => {
-              console.log(data); // รับข้อความตอบกลับจาก Google Apps Script
+              console.log(data);
+               if(data===0){
+                  showAlert("กรุณาระบุจำนวน");
+              }
+              else if(data!=null){
+                  $('#usertotal').text('คุณมีคะแนน ' + data);
+              }
+
+              else{
+                   showAlert("คะแนนของท่านไม่เพียงพอ");
+              }
               })
               .catch(error => {
                   console.error('Error:', error);
@@ -103,3 +113,28 @@ function updateData(){
 //       console.log(res);
 //     }).updatedata(id,output);   
   }
+
+function showAlert(message) {
+  var alertBox = document.getElementById('custom-alert');
+  var alertMessage = document.getElementById('alert-message');
+  var closeButton = document.getElementById('close-alert');
+
+  // แสดงข้อความใน alert
+  alertMessage.textContent = message;
+
+  // แสดง alert
+  alertBox.style.display = 'flex';
+
+  // ฟังก์ชันการปิด alert
+  closeButton.onclick = function() {
+    alertBox.style.display = 'none';
+  };
+}
+
+// คลิกปิด alert เมื่อคลิกพื้นที่นอกกล่อง
+window.onclick = function(event) {
+  var alertBox = document.getElementById('custom-alert');
+  if (event.target === alertBox) {
+    alertBox.style.display = 'none';
+  }
+};
