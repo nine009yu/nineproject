@@ -9,6 +9,7 @@ window.onload = function() {
           const name = profile.displayName;
           checkUserInSheet(userId);
           let content = setTimeout(showpage,3000);
+          checkUserInSheet(userId);
     })
     .catch((err) => {
       console.log("error", err);
@@ -28,7 +29,8 @@ function checkUserInSheet(userId) {
       console.log(data);
       console.log(data.message);
       if (data.message === "User not found") {
-        // alert("not have");
+        showAlert("คุณไม่เคยใช้บริการตู้แลกขวดน้ำสะสมคะแนน"); 
+        
         
       }
       else{
