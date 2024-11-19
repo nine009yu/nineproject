@@ -21,7 +21,7 @@ window.onload = function() {
 
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbwAI_ZPfz5yF926p1RYYimmAgu1SD_of7BA8zcdiaIPctg4nxeyBM9DJAP5CYAz8838/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbyM-QYz_OHlnAaTmp9NcvrvB917QldK6lXpFKS7Yi81nvKjJT-wKegm4L9HPEOc2stC/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
@@ -71,10 +71,17 @@ function updateData(){
                 }
                 if(output>0) showload();
                 console.log(id,output);
-                fetch('https://script.google.com/macros/s/AKfycbwAI_ZPfz5yF926p1RYYimmAgu1SD_of7BA8zcdiaIPctg4nxeyBM9DJAP5CYAz8838/exec', {
+                // fetch('https://script.google.com/macros/s/AKfycbyM-QYz_OHlnAaTmp9NcvrvB917QldK6lXpFKS7Yi81nvKjJT-wKegm4L9HPEOc2stC/exec', {
+                // method: 'POST',
+                // body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
+                // })
+              fetch('https://script.google.com/macros/s/AKfycbyM-QYz_OHlnAaTmp9NcvrvB917QldK6lXpFKS7Yi81nvKjJT-wKegm4L9HPEOc2stC/exec', {
                 method: 'POST',
-                body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
-                })    
+                headers: {
+                  'Content-Type': 'application/x-www-form-urlencoded', // ใช้สำหรับ URLSearchParams
+                },
+                body: new URLSearchParams({ id: id, output: output }), // ส่งข้อมูล
+              })
               .then(response => response.json())
               .then(data => {
               console.log(data);
