@@ -1,4 +1,5 @@
 let id = 0;
+let content;
 window.onload = function() {
   liff.init({ liffId: "2006584648-EWZyxD4p" }, function() {
     if (liff.isLoggedIn()) {
@@ -29,8 +30,11 @@ function checkUserInSheet(userId) {
       console.log(data);
       console.log(data.message);
       if (data.message === "User not found") {
+        clearTimeout(content);
         showAlert("คุณไม่เคยใช้บริการตู้แลกขวดน้ำสะสมคะแนน"); 
-        
+        setTimeout(function() {
+                liff.closeWindow(); // ปิดหน้าต่าง
+                }, 5000);
         
       }
       else{
@@ -115,7 +119,7 @@ function showAlert(message) {
   // ฟังก์ชันการปิด alert
   closeButton.onclick = function() {
     alertBox.style.display = 'none';
-    if(message==="คะแนนของท่านไม่เพียงพอ"){
+    if(message==="คะแนนของท่านไม่เพียงพอ"||message==="คุณไม่เคยใช้บริการตู้แลกขวดน้ำสะสมคะแนน"){
       liff.closeWindow();
     }
   };
