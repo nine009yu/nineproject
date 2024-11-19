@@ -10,7 +10,6 @@ window.onload = function() {
           const name = profile.displayName;
           checkUserInSheet(userId);
           let content = setTimeout(showpage,3000);
-          checkUserInSheet(userId);
     })
     .catch((err) => {
       console.log("error", err);
@@ -30,8 +29,7 @@ function checkUserInSheet(userId) {
       console.log(data);
       console.log(data.message);
       if (data.message === "User not found") {
-        clearTimeout(content);
-        showAlert("คุณไม่เคยใช้บริการตู้แลกขวดน้ำสะสมคะแนน"); 
+        showAlert("คุณไม่สามารถใช้บริการได้"); 
         setTimeout(function() {
                 liff.closeWindow(); // ปิดหน้าต่าง
                 }, 5000);
@@ -76,6 +74,7 @@ function updateData(){
                     $('#select' + i).val(0); 
                 }
                 if(output>0) showload();
+  
                 console.log(id,output);
                 fetch('https://script.google.com/macros/s/AKfycbzulKOeax4ni_md2qiNfTQeX-Zkizq6z65mrIAg5TSwrZodNyIvdw2gKtpyIAfrhEYE/exec', {
                 method: 'POST',
@@ -104,22 +103,22 @@ function updateData(){
               });
 
   }
-
+let ms;
 function showAlert(message) {
   var alertBox = document.getElementById('custom-alert');
   var alertMessage = document.getElementById('alert-message');
   var closeButton = document.getElementById('close-alert');
-
+  
   // แสดงข้อความใน alert
   alertMessage.textContent = message;
-
+  ms=message;
   // แสดง alert
   alertBox.style.display = 'flex';
 
   // ฟังก์ชันการปิด alert
   closeButton.onclick = function() {
     alertBox.style.display = 'none';
-    if(message==="คะแนนของท่านไม่เพียงพอ"||message==="คุณไม่เคยใช้บริการตู้แลกขวดน้ำสะสมคะแนน"){
+    if(message==="คะแนนของท่านไม่เพียงพอ"||message==="คุณไม่สามารถใช้บริการได้"){
       liff.closeWindow();
     }
   };
@@ -130,6 +129,9 @@ window.onclick = function(event) {
   var alertBox = document.getElementById('custom-alert');
   if (event.target === alertBox) {
     alertBox.style.display = 'none';
+    if(ms==="คุณไม่สามารถใช้บริการได้"){
+      liff.closeWindow();
+    }
     
   }
 };
