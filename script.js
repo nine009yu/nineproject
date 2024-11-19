@@ -20,12 +20,13 @@ window.onload = function() {
 
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbxHbrScEd4YpDQ2MEm4iDWpMtjKICztnp6JJDTii3h4T85SfDushVJ1DjThnsC3RgvR9g/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbxIodlfnMz4oH1VHigSeT0X2xAty-wwsCLcjhPxSHaOm2nUlI1Ryij0kJId5Kj5In0h4A/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
       console.log(data);
-      if (!data || data.length === 0 ) {
+      console.log(data.message);
+      if (data.message === "User not found") {
         // alert("not have");
         
       }
