@@ -20,23 +20,23 @@ window.onload = function() {
 
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbwPgbGiBQjLdmOZ9B6BfH1qb8_HUfVZsiKhT-DWal8oH1Go49lQeocR5wTv-oC27t6BPQ/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbxHbrScEd4YpDQ2MEm4iDWpMtjKICztnp6JJDTii3h4T85SfDushVJ1DjThnsC3RgvR9g/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
       console.log(data);
-//       if (!data || data.length === 0 ) {
-//         // alert("not have");
+      if (!data || data.length === 0 ) {
+        // alert("not have");
         
-//       }
-//       else{
-//         const userId = data.userId;
-//         const userName = data.name;
-//         const usertotal = data.total;
-//         $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
-//         $('#userName').text('สวัสดี ' + userName);
-//         $('#usertotal').text('คุณมีคะแนน ' + usertotal);
-//       }
+      }
+      else{
+        const userId = data.userId;
+        const userName = data.name;
+        const usertotal = data.total;
+        $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
+        $('#userName').text('สวัสดี ' + userName);
+        $('#usertotal').text('คุณมีคะแนน ' + usertotal);
+      }
     })
     .catch(err => {
       console.log("Error:", err);
