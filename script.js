@@ -83,6 +83,9 @@ function updateData(){
               }
               else if(data!=null){
                   $('#usertotal').text('คุณมีคะแนน ' + data);
+                setTimeout(function() {
+                liff.closeWindow(); // ปิดหน้าต่าง
+                }, 3000);
               }
 
               else{
@@ -103,13 +106,16 @@ function showAlert(message) {
 
   // แสดงข้อความใน alert
   alertMessage.textContent = message;
-  if(message)
+
   // แสดง alert
   alertBox.style.display = 'flex';
 
   // ฟังก์ชันการปิด alert
   closeButton.onclick = function() {
     alertBox.style.display = 'none';
+    if(message==="คะแนนของท่านไม่เพียงพอ"){
+      liff.closeWindow();
+    }
   };
 }
 
