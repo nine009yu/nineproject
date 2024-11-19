@@ -69,6 +69,7 @@ function updateData(){
                     if(i==4) output=output+value*40 ;
                     $('#select' + i).val(0); 
                 }
+                if(output>0) showload();
                 console.log(id,output);
                 fetch('https://script.google.com/macros/s/AKfycbxZMQuzWo-mm0ieRwuk4PCT8uir7Jy-QXb6hdNOVqesoA_xINBL2dAytU-y8BKjYrR8/exec', {
                 method: 'POST',
@@ -86,32 +87,13 @@ function updateData(){
 
               else{
                    showAlert("คะแนนของท่านไม่เพียงพอ");
+                   
               }
               })
               .catch(error => {
                   console.error('Error:', error);
               });
 
-            
-
-
-                
-                // if(output>0) showload();
-                
-//     google.script.run.withSuccessHandler(function(res) {
-//       if(res==='0'){
-//           showAlert("กรุณาระบุจำนวน");
-//       }
-//       else if(res!=null){
-//           $('#score').text('คุณมีคะแนน ' + res);
-//       }
-      
-//       else{
-//            showAlert("คะแนนของท่านไม่เพียงพอ");
-//       }
-//       console.log(res,typeof(res))
-//       console.log(res);
-//     }).updatedata(id,output);   
   }
 
 function showAlert(message) {
@@ -121,7 +103,7 @@ function showAlert(message) {
 
   // แสดงข้อความใน alert
   alertMessage.textContent = message;
-
+  if(message)
   // แสดง alert
   alertBox.style.display = 'flex';
 
@@ -136,5 +118,8 @@ window.onclick = function(event) {
   var alertBox = document.getElementById('custom-alert');
   if (event.target === alertBox) {
     alertBox.style.display = 'none';
+    
   }
 };
+
+

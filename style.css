@@ -574,26 +574,26 @@
 .alert-content {
   background-color: #333;
   color: white;
-  padding: 40px; /* เพิ่มขนาด padding */
-  border-radius: 30px; /* ขยายมุม */
+  padding: 20px; /* ลดขนาด padding */
+  border-radius: 10px; /* ลดขนาดมุม */
   text-align: center;
-  box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.5); /* เพิ่มขนาดเงา */
-  width: 600px; /* ขยายความกว้าง */
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5); /* ลดขนาดเงา */
+  width: 400px; /* ลดความกว้าง */
 }
 
 .alert p {
-  font-size: 36px; /* ขยายขนาดตัวอักษร */
-  margin: 20px 0; /* เพิ่มช่องว่างระหว่างบรรทัด */
+  font-size: 18px; /* ลดขนาดตัวอักษร */
+  margin: 10px 0; /* ลดช่องว่างระหว่างบรรทัด */
 }
 
 .alert-close {
   background-color: #ff4081;
   color: white;
-  padding: 20px 40px; /* ขยายขนาดปุ่ม */
+  padding: 10px 20px; /* ลดขนาดปุ่ม */
   border: none;
-  border-radius: 20px; /* ขยายมุมปุ่ม */
+  border-radius: 10px; /* ลดขนาดมุมปุ่ม */
   cursor: pointer;
-  font-size: 32px; /* ขยายขนาดตัวอักษรในปุ่ม */
+  font-size: 18px; /* ลดขนาดตัวอักษรในปุ่ม */
   transition: background-color 0.3s ease;
 }
 
