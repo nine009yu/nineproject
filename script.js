@@ -55,3 +55,38 @@ function showload(){
         document.getElementById('pageContent').style.display = 'block';
     }, 3000);
 }
+function updateData(){
+
+
+              let output = 0;  // เก็บค่าของ select แต่ละตัว
+                for (let i = 1; i <= 4; i++) {
+                    let value = parseInt($('#select' + i).val(), 10); 
+                    if(i==1) output=output+value*10 ;
+                    if(i==2) output=output+value*20 ;
+                    if(i==3) output=output+value*30 ;
+                    if(i==4) output=output+value*40 ;
+                    $('#select' + i).val(0); 
+                }
+                console.log(output);
+
+            
+
+
+                
+                // if(output>0) showload();
+                
+//     google.script.run.withSuccessHandler(function(res) {
+//       if(res==='0'){
+//           showAlert("กรุณาระบุจำนวน");
+//       }
+//       else if(res!=null){
+//           $('#score').text('คุณมีคะแนน ' + res);
+//       }
+      
+//       else{
+//            showAlert("คะแนนของท่านไม่เพียงพอ");
+//       }
+//       console.log(res,typeof(res))
+//       console.log(res);
+//     }).updatedata(id,output);   
+  }
