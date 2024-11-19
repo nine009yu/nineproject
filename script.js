@@ -20,7 +20,7 @@ window.onload = function() {
 
 
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbyOL8q9IuuwSf1VoDpl3sm5YD12iWgjNvc2nZC2VVf4BWrxFoMQAgJ5YLauCm5Mee8tqg/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbwPgbGiBQjLdmOZ9B6BfH1qb8_HUfVZsiKhT-DWal8oH1Go49lQeocR5wTv-oC27t6BPQ/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
