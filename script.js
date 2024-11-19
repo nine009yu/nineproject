@@ -1,3 +1,4 @@
+let id = 0;
 window.onload = function() {
   liff.init({ liffId: "2006584648-EWZyxD4p" }, function() {
     if (liff.isLoggedIn()) {
@@ -32,6 +33,7 @@ function checkUserInSheet(userId) {
       }
       else{
         const userId = data.userId;
+        id = data.userId;
         const userName = data.name;
         const usertotal = data.total;
         $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
@@ -67,7 +69,18 @@ function updateData(){
                     if(i==4) output=output+value*40 ;
                     $('#select' + i).val(0); 
                 }
-                console.log(output);
+                console.log(id,output);
+                fetch('https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec', {
+                method: 'POST',
+                body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
+                })    
+              .then(response => response.text())
+              .then(data => {
+              console.log(data); // รับข้อความตอบกลับจาก Google Apps Script
+              })
+              .catch(error => {
+                  console.error('Error:', error);
+              });
 
             
 
