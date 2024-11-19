@@ -74,7 +74,7 @@ function updateData(){
                     $('#select' + i).val(0); 
                 }
                 console.log(id,output);
-                if(output>0){
+                if(output>0&&output<usertotal){
                   showload();
                   fetch('https://script.google.com/macros/s/AKfycbzulKOeax4ni_md2qiNfTQeX-Zkizq6z65mrIAg5TSwrZodNyIvdw2gKtpyIAfrhEYE/exec', {
                   method: 'POST',
@@ -97,7 +97,7 @@ function updateData(){
                     });
                 } 
                 if(output===0) showAlert("กรุณาระบุจำนวน");
-                if(usertotal<output) showAlert("คะแนนของท่านไม่เพียงพอ");
+                if(output>usertotal) showAlert("คะแนนของท่านไม่เพียงพอ");
                 
                
 
