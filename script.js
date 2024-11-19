@@ -20,7 +20,7 @@ window.onload = function() {
   });
 }
 
-
+let usertotal;
 function checkUserInSheet(userId) {
   const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbzulKOeax4ni_md2qiNfTQeX-Zkizq6z65mrIAg5TSwrZodNyIvdw2gKtpyIAfrhEYE/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
@@ -39,7 +39,7 @@ function checkUserInSheet(userId) {
         const userId = data.userId;
         id = data.userId;
         const userName = data.name;
-        const usertotal = data.total;
+        usertotal = data.total;
         $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
         $('#userName').text('สวัสดี ' + userName);
         $('#usertotal').text('คุณมีคะแนน ' + usertotal);
@@ -73,34 +73,33 @@ function updateData(){
                     if(i==4) output=output+value*40 ;
                     $('#select' + i).val(0); 
                 }
-                if(output>0) showload();
-  
                 console.log(id,output);
-                fetch('https://script.google.com/macros/s/AKfycbzulKOeax4ni_md2qiNfTQeX-Zkizq6z65mrIAg5TSwrZodNyIvdw2gKtpyIAfrhEYE/exec', {
-                method: 'POST',
-                body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
-                })    
-              .then(response => response.json())
-              .then(data => {
-              console.log(data);
-               if(data===0){
-                  showAlert("กรุณาระบุจำนวน");
-              }
-              else if(data!=null){
-                  $('#usertotal').text('คุณมีคะแนน ' + data);
-                setTimeout(function() {
-                liff.closeWindow(); // ปิดหน้าต่าง
-                }, 3000);
-              }
+                if(output>0){
+                  showload();
+                  fetch('https://script.google.com/macros/s/AKfycbzulKOeax4ni_md2qiNfTQeX-Zkizq6z65mrIAg5TSwrZodNyIvdw2gKtpyIAfrhEYE/exec', {
+                  method: 'POST',
+                  body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
+                  })    
+                    .then(response => response.json())
+                    .then(data => {
+                    console.log(data);
 
-              else{
-                   showAlert("คะแนนของท่านไม่เพียงพอ");
-                   
-              }
-              })
-              .catch(error => {
-                  console.error('Error:', error);
-              });
+                    if(data){
+                        $('#usertotal').text('คุณมีคะแนน ' + data);
+                      setTimeout(function() {
+                      liff.closeWindow(); // ปิดหน้าต่าง
+                      }, 3000);
+                    }
+
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+                } 
+                if(output===0) showAlert("กรุณาระบุจำนวน");
+                if(usertotal<output) showAlert("คะแนนของท่านไม่เพียงพอ");
+                
+               
 
   }
 let ms;
