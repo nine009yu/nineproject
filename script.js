@@ -21,7 +21,7 @@ window.onload = function() {
 }
 
 let usertotal;
-let  url='https://script.google.com/macros/s/AKfycbxAEhr3oiLrFECba-UReQCJRql0HlKGsYc6uw7CxTn4V8IfigpIlNoUNzAacyzKLXYU/exec'
+let  url='https://script.google.com/macros/s/AKfycbzlFIeAymjALBWX0A0TCjxd0attNzVPg6a3-I-gkd8xky0XKZ1opdJ0SCAsP3_9WU_v/exec'
 function checkUserInSheet(userId) {
   const googleAppsScriptUrl = url;  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
@@ -65,21 +65,24 @@ function showload(){
 function updateData(){
 
 
-              let output = 0;  // เก็บค่าของ select แต่ละตัว
+              let output = 0;
+              let selectValues = []; 
                 for (let i = 1; i <= 4; i++) {
                     let value = parseInt($('#select' + i).val(), 10); 
+                    selectValues[i-1]=value;
                     if(i==1) output=output+value*10 ;
                     if(i==2) output=output+value*20 ;
                     if(i==3) output=output+value*30 ;
                     if(i==4) output=output+value*40 ;
                     $('#select' + i).val(0); 
                 }
+                console.log(selectValues);
                 console.log(id,output);
                 if(output>0&&output<usertotal){
                   showload();
                   fetch(url, {
                   method: 'POST',
-                  body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
+                  body: new URLSearchParams({id: id, output: output, select: selectValues}), // ส่งสองค่า
                   })    
                     .then(response => response.json())
                     .then(data => {
