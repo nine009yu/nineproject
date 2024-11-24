@@ -22,7 +22,7 @@ window.onload = function() {
 
 let usertotal;
 function checkUserInSheet(userId) {
-  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbytpU4eHbpxlO1XkZkJh77Trw9WTqC8an_4WSsDP7buz9hAK66G9Ef4tWPALYeKryZI/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
+  const googleAppsScriptUrl = 'https://script.google.com/macros/s/AKfycby5Fw_m6on8mWNONlafrqbopjHmBfTLrgIElDm57oiydZpMlt3_6T4rVjmX4jfNIu4l/exec';  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
     .then(response => response.json()) 
     .then(data => {
@@ -76,7 +76,7 @@ function updateData(){
                 console.log(id,output);
                 if(output>0&&output<usertotal){
                   showload();
-                  fetch('https://script.google.com/macros/s/AKfycbytpU4eHbpxlO1XkZkJh77Trw9WTqC8an_4WSsDP7buz9hAK66G9Ef4tWPALYeKryZI/exec', {
+                  fetch('https://script.google.com/macros/s/AKfycby5Fw_m6on8mWNONlafrqbopjHmBfTLrgIElDm57oiydZpMlt3_6T4rVjmX4jfNIu4l/exec', {
                   method: 'POST',
                   body: new URLSearchParams({id: id, output: output}), // ส่งสองค่า
                   })    
