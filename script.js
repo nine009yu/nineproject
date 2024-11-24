@@ -21,7 +21,7 @@ window.onload = function() {
 }
 
 let usertotal;
-let  url='https://script.google.com/macros/s/AKfycbzzA6qIXuxR7sGupjMsbvXK1O_mPLL0pDcRxOwST1Ck2X-2aYKhR3guw2gKrbfyjf0u/exec'
+let  url='https://script.google.com/macros/s/AKfycbwJWEpBlTNnG9GYcnA3RpI9m1g_tSP01RJJybmOzVb7ruUYF42vmgQ2zQSmYXotOS9g/exec'
 function checkUserInSheet(userId) {
   const googleAppsScriptUrl = url;  // ใส่ URL ของ Web App ที่คุณสร้าง
   fetch(`${googleAppsScriptUrl}?userId=${userId}`)
