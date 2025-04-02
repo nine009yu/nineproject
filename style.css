@@ -1,4 +1,27 @@
 /* new */
+        header {
+            position: sticky;
+            top: 0;
+            text-align: center;
+            padding: 15px 0;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            z-index: 100;
+        }
+        
+        h1 {
+            font-size: 24px;
+            color: var(--dark-gray);
+        }
+        
+        .points-info {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+/* new */
 .content {
     display:none;
 }
