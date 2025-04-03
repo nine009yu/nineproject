@@ -183,6 +183,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ปิดแจ้งเตือน
   document.getElementById("close-alert").addEventListener("click", function () {
+    var message = document.getElementById("alert-message").textContent;
+    console.log("ข้อความใน alert: " + message); // แสดงข้อความใน console
+    if (
+      message === "คะแนนของท่านไม่เพียงพอ" ||
+      message === "คุณไม่สามารถใช้บริการได้"
+    ) {
+      liff.closeWindow();
+    }
+
+    // ปิด alert และ overlay
     document.getElementById("custom-alert").style.display = "none";
     document.getElementById("overlay").style.display = "none";
   });
