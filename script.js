@@ -41,7 +41,7 @@ function checkUserInSheet(userId) {
         id = data.userId;
         const userName = data.name;
         usertotal = data.total;
-        $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
+        // $('#hello').text('ยินดีต้อนรับสู่ระบบแลกของ');
         $('#userName').text('สวัสดี ' + userName);
         $('#usertotal').text('คุณมีคะแนน ' + usertotal);
       }
