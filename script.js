@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   let id = 0;
   let content;
+  let usertotal;
   window.onload = function () {
     liff.init({ liffId: "2006584648-EWZyxD4p" }, function () {
       if (liff.isLoggedIn()) {
@@ -22,7 +23,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
-  let usertotal;
   let url =
     "https://script.google.com/macros/s/AKfycbz1u-RyjdexN36OmJ4Q0gNo4psloAL45Hl9rFeEWz7V02AoGQDeMae6BBAu92RssHKb/exec";
   function checkUserInSheet(userId) {
