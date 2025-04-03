@@ -310,17 +310,19 @@ h1 {
 
 /* loader */
 
+
 .dot-spinner-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  position: fixed; /* หรือ absolute */
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 100vw;
   height: 100vh;
 }
+
 
 
 .dot-spinner {
