@@ -139,4 +139,66 @@ window.onclick = function(event) {
   }
 };
 
+document.addEventListener('DOMContentLoaded', function() {
+
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            const quantityDisplays = document.querySelectorAll('.quantity-display');
+            let cartItems = 0;
+            let totalPoints = 0;
+            
+            // คะแนนสินค้า
+            const points = [10, 20, 30, 40];
+            
+            quantityBtns.forEach((btn, index) => {
+                btn.addEventListener('click', function() {
+                    const isIncrement = this.classList.contains('plus');
+                    const displayIndex = Math.floor(index / 2);
+                    let quantity = parseInt(quantityDisplays[displayIndex].textContent);
+                    
+                    if (isIncrement) {
+                        if (quantity < 3) { // จำกัดจำนวนไม่เกิน 3 ชิ้น
+                            quantity++;
+                            cartItems++;
+                            totalPoints += points[displayIndex];
+                        } else {
+                            showAlert("สามารถเลือกสินค้าได้ไม่เกิน 3 ชิ้นต่อรายการ");
+                            return;
+                        }
+                    } else if (quantity > 0) {
+                        quantity--;
+                        cartItems--;
+                        totalPoints -= points[displayIndex];
+                    }
+                    
+                    quantityDisplays[displayIndex].textContent = quantity;
+                    document.getElementById('cart-items').textContent = cartItems;
+                    document.querySelector('.cart-points').textContent = totalPoints;
+                });
+            });
+            
+            
+            
+            // ปุ่มแลกของ
+            document.getElementById('checkout-btn').addEventListener('click', function() {
+                if (cartItems > 0) {
+                    showAlert("ยืนยันการแลกของรางวัลเรียบร้อย");
+                } else {
+                    showAlert("กรุณาเลือกสินค้าก่อนทำการแลกของ");
+                }
+            });
+            
+            // แสดงแจ้งเตือน
+            function showAlert(message) {
+                document.getElementById('alert-message').textContent = message;
+                document.getElementById('custom-alert').style.display = 'block';
+                document.getElementById('overlay').style.display = 'block';
+            }
+            
+            // ปิดแจ้งเตือน
+            document.getElementById('close-alert').addEventListener('click', function() {
+                document.getElementById('custom-alert').style.display = 'none';
+                document.getElementById('overlay').style.display = 'none';
+            });
+        });
+
 
