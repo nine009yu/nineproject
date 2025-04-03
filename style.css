@@ -1,3 +1,31 @@
+        header {
+            position: sticky;
+            top: 0;
+            text-align: center;
+            padding: 15px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: var(--shadow-md);
+            margin-bottom: 15px;
+            z-index: 100;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .points-info {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-lg);
+            display: inline-block;
+            padding: 4px 15px;
+            margin-top: 8px;
+        }
 
 .content {
     display:none;
@@ -159,7 +187,7 @@
         to { opacity: 1;}
       }
 
-      /* From Uiverse.io by qhns3 */ 
+      /* background*/ 
 /*       body {
         width: 100%;
         height: 100%;
@@ -171,7 +199,7 @@
       } */
 
 
-/* From Uiverse.io by abrahamcalsin */ 
+/* loader */
 .dot-spinner-container {
   display: flex;
   justify-content: center;
@@ -394,6 +422,9 @@
 .select:has(.options input[type="radio"]#select4-3:checked) .selected::before {
   content: attr(data-three);
 }
+
+
+
 .alert {
   display: none; /* ซ่อนกล่อง alert จนกว่าจะมีการแสดง */
   position: fixed;
