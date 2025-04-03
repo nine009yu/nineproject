@@ -169,6 +169,92 @@
             text-align: center;
             color: var(--text-primary);
         }
+.cart-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to right, var(--card-bg), #FAFBFF);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top-left-radius: var(--radius-md);
+            border-top-right-radius: var(--radius-md);
+            z-index: 100;
+        }
+        
+        .cart-summary {
+            font-size: 16px;
+        }
+        
+        .cart-points {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s ease;
+        }
+        
+        .checkout-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .checkout-btn i {
+            margin-right: 8px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            padding: 10px 5px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            scrollbar-width: none;
+        }
+        
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-tab {
+            padding: 8px 15px;
+            margin: 0 5px;
+            background-color: #F3F4F6;
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .total-points {
+            margin-top: 5px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
 
 
 
