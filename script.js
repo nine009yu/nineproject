@@ -115,17 +115,30 @@ document.addEventListener("DOMContentLoaded", function () {
           body: new URLSearchParams({
             id: id,
             output: totalPoints,
-            select: selectValues, // แปลง array เป็น string ก่อนส่ง
+            select: selectValues,
           }),
         })
           .then((response) => response.json())
           .then((data) => {
             console.log(data);
-
             if (data) {
+              // อัพเดทคะแนนของผู้ใช้
               $("#usertotal").text("คุณมีคะแนน " + data);
+
+              // เคลียร์จำนวนสินค้าที่เลือก
+              selectValues = [0, 0, 0, 0]; // รีเซ็ตค่า selectValues
+              cartItems = 0; // รีเซ็ตจำนวนสินค้าในตะกร้า
+              totalPoints = 0; // รีเซ็ตคะแนนรวม
+
+              // รีเซ็ต UI
+              quantityDisplays.forEach(function (display) {
+                display.textContent = "0"; // รีเซ็ตจำนวนสินค้าใน UI
+              });
+              document.getElementById("cart-items").textContent = cartItems; // แสดงจำนวนสินค้าตะกร้า
+              document.querySelector(".cart-points").textContent = totalPoints; // แสดงคะแนนรวม
+
               setTimeout(function () {
-                liff.closeWindow();
+                liff.closeWindow(); // ปิดหน้าต่างหลังจาก 3 วินาที
               }, 3000);
             }
           })
