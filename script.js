@@ -180,10 +180,31 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // ปุ่มแลกของ
             document.getElementById('checkout-btn').addEventListener('click', function() {
-                if (cartItems > 0) {
-                    showAlert("ยืนยันการแลกของรางวัลเรียบร้อย");
-                } else {
-                    showAlert("กรุณาเลือกสินค้าก่อนทำการแลกของ");
+                if (totalPoints > 0&&totalPoints<usertotal) {
+                    showload();
+                  fetch(url, {
+                  method: 'POST',
+                  body: new URLSearchParams({id: id, output: output, select: selectValues}), // ส่งสองค่า
+                  })    
+                    .then(response => response.json())
+                    .then(data => {
+                    console.log(data);
+
+                    if(data){
+                        $('#usertotal').text('คุณมีคะแนน ' + data);
+                      setTimeout(function() {
+                      liff.closeWindow(); // ปิดหน้าต่าง
+                      }, 3000);
+                    }
+
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+                } else if (totalPoints>usertotal){
+                    
+                }else {
+                  showAlert("กรุณาเลือกสินค้าก่อนทำการแลกของ");
                 }
             });
             
@@ -199,6 +220,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('custom-alert').style.display = 'none';
                 document.getElementById('overlay').style.display = 'none';
             });
+  
+            function showload(){
+              document.getElementById('preLoader').style.display = 'block';
+              document.getElementById('pageContent').style.display = 'none';
+              setTimeout(function() {
+                  document.getElementById('preLoader').style.display = 'none';
+                  document.getElementById('pageContent').style.display = 'block';
+              }, 3000);
+          }
         });
 
 
