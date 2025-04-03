@@ -1,27 +1,25 @@
 document.addEventListener("DOMContentLoaded", function () {
   let id = 0;
-  let content;
   let usertotal;
-  window.onload = function () {
-    liff.init({ liffId: "2006584648-EWZyxD4p" }, function () {
-      if (liff.isLoggedIn()) {
-        const x = document.getElementById("abc");
-        liff
-          .getProfile()
-          .then((profile) => {
-            const userId = profile.userId;
-            const name = profile.displayName;
-            checkUserInSheet(userId);
-            let content = setTimeout(showpage, 3000);
-          })
-          .catch((err) => {
-            console.log("error", err);
-          });
-      } else {
-        liff.login();
-      }
-    });
-  };
+
+  liff.init({ liffId: "2006584648-EWZyxD4p" }, function () {
+    if (liff.isLoggedIn()) {
+      const x = document.getElementById("abc");
+      liff
+        .getProfile()
+        .then((profile) => {
+          const userId = profile.userId;
+          const name = profile.displayName;
+          checkUserInSheet(userId);
+          setTimeout(showpage, 3000);
+        })
+        .catch((err) => {
+          console.log("error", err);
+        });
+    } else {
+      liff.login();
+    }
+  });
 
   let url =
     "https://script.google.com/macros/s/AKfycbz1u-RyjdexN36OmJ4Q0gNo4psloAL45Hl9rFeEWz7V02AoGQDeMae6BBAu92RssHKb/exec";
