@@ -55,55 +55,25 @@ function showpage() {
   document.getElementById("pageContent").style.display = "block";
 }
 function showload() {
-  document.getElementById("preLoader").style.display = "block";
-  document.getElementById("pageContent").style.display = "none";
+  console.log("showload() is called"); // ตรวจสอบว่าถูกเรียกจริง
+  const preLoader = document.getElementById("preLoader");
+  const pageContent = document.getElementById("pageContent");
+
+  if (!preLoader || !pageContent) {
+    console.log("preLoader or pageContent not found!");
+    return; // หยุดทำงานถ้าไม่เจอ element
+  }
+
+  preLoader.style.display = "block";
+  pageContent.style.display = "none";
+
   setTimeout(function () {
-    document.getElementById("preLoader").style.display = "none";
-    document.getElementById("pageContent").style.display = "block";
+    preLoader.style.display = "none";
+    pageContent.style.display = "block";
   }, 3000);
 }
-function updateData() {
-  let output = 0;
-  let selectValues = [];
-  for (let i = 1; i <= 4; i++) {
-    let value = parseInt($("#select" + i).val(), 10);
-    selectValues[i - 1] = value;
-    if (i == 1) output = output + value * 10;
-    if (i == 2) output = output + value * 20;
-    if (i == 3) output = output + value * 30;
-    if (i == 4) output = output + value * 40;
-    $("#select" + i).val(0);
-  }
-  console.log(selectValues);
-  console.log(id, output);
-  if (output > 0 && output < usertotal) {
-    showload();
-    fetch(url, {
-      method: "POST",
-      body: new URLSearchParams({
-        id: id,
-        output: output,
-        select: selectValues,
-      }), // ส่งสองค่า
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data);
 
-        if (data) {
-          $("#usertotal").text("คุณมีคะแนน " + data);
-          setTimeout(function () {
-            liff.closeWindow(); // ปิดหน้าต่าง
-          }, 3000);
-        }
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-      });
-  }
-  if (output === 0) showAlert("กรุณาระบุจำนวน");
-  if (output > usertotal) showAlert("คะแนนของท่านไม่เพียงพอ");
-}
+
 let ms;
 function showAlert(message) {
   var alertBox = document.getElementById("custom-alert");
@@ -148,6 +118,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // คะแนนสินค้า
   const points = [10, 20, 30, 40];
 
+  // เก็บจำนวนสินค้าที่ผู้ใช้เลือก
+  let selectValues = [0, 0, 0, 0]; // ตั้งค่าเริ่มต้น (สมมติว่ามี 4 รายการ)
+
   quantityBtns.forEach((btn, index) => {
     btn.addEventListener("click", function () {
       const isIncrement = this.classList.contains("plus");
@@ -156,10 +129,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (isIncrement) {
         if (quantity < 3) {
-          // จำกัดจำนวนไม่เกิน 3 ชิ้น
           quantity++;
           cartItems++;
           totalPoints += points[displayIndex];
+          selectValues[displayIndex] = quantity; // อัปเดตจำนวนสินค้าใน Array
         } else {
           showAlert("สามารถเลือกสินค้าได้ไม่เกิน 3 ชิ้นต่อรายการ");
           return;
@@ -168,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
         quantity--;
         cartItems--;
         totalPoints -= points[displayIndex];
+        selectValues[displayIndex] = quantity; // อัปเดตจำนวนสินค้าใน Array
       }
 
       quantityDisplays[displayIndex].textContent = quantity;
@@ -180,15 +154,15 @@ document.addEventListener("DOMContentLoaded", function () {
   document
     .getElementById("checkout-btn")
     .addEventListener("click", function () {
-      if (totalPoints > 0 && totalPoints < usertotal) {
+      if (totalPoints > 0 && totalPoints <= usertotal) {
         showload();
         fetch(url, {
           method: "POST",
           body: new URLSearchParams({
             id: id,
             output: totalPoints,
-            select: selectValues,
-          }), // ส่งสองค่า
+            select: selectValues, // แปลง array เป็น string ก่อนส่ง
+          }),
         })
           .then((response) => response.json())
           .then((data) => {
@@ -197,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data) {
               $("#usertotal").text("คุณมีคะแนน " + data);
               setTimeout(function () {
-                liff.closeWindow(); // ปิดหน้าต่าง
+                liff.closeWindow();
               }, 3000);
             }
           })
@@ -223,13 +197,4 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("custom-alert").style.display = "none";
     document.getElementById("overlay").style.display = "none";
   });
-
-  function showload() {
-    document.getElementById("preLoader").style.display = "block";
-    document.getElementById("pageContent").style.display = "none";
-    setTimeout(function () {
-      document.getElementById("preLoader").style.display = "none";
-      document.getElementById("pageContent").style.display = "block";
-    }, 3000);
-  }
 });
