@@ -309,13 +309,19 @@ h1 {
       } */
 
 /* loader */
+
 .dot-spinner-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* เต็มหน้าจอ */
+  position: fixed; /* หรือ absolute */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 100vw;
+  height: 100vh;
 }
+
 
 .dot-spinner {
   --uib-size: 2.8rem;

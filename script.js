@@ -55,24 +55,13 @@ function showpage() {
   document.getElementById("pageContent").style.display = "block";
 }
 function showload() {
-  console.log("showload() is called"); // ตรวจสอบว่าถูกเรียกจริง
-  const preLoader = document.getElementById("preLoader");
-  const pageContent = document.getElementById("pageContent");
-
-  if (!preLoader || !pageContent) {
-    console.log("preLoader or pageContent not found!");
-    return; // หยุดทำงานถ้าไม่เจอ element
-  }
-
-  preLoader.style.display = "block";
-  pageContent.style.display = "none";
-
+  document.getElementById("preLoader").style.display = "block";
+  document.getElementById("pageContent").style.display = "none";
   setTimeout(function () {
-    preLoader.style.display = "none";
-    pageContent.style.display = "block";
+    document.getElementById("preLoader").style.display = "none";
+    document.getElementById("pageContent").style.display = "block";
   }, 3000);
 }
-
 
 let ms;
 function showAlert(message) {
