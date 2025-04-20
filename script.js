@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+  function setVH() {
+    let vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+  }
+  window.addEventListener('resize', setVH);
+  window.addEventListener('orientationchange', setVH);
+  window.addEventListener('DOMContentLoaded', setVH);
+  
   let id = 0;
   let usertotal;
 
