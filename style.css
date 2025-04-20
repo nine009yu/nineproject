@@ -1,20 +1,20 @@
 :root {
-        --primary-color: #2ecc71; /* สีเขียวสดใส */
-        --primary-dark: #27ae60; /* สีเขียวเข้ม */
-        --secondary-color: #3498db; /* สีฟ้า */
-        --accent-color: #f1c40f; /* สีเหลือง */
-        --background: #ecf0f1; /* สีพื้นหลังอ่อน */
-        --card-bg: #ffffff; /* สีพื้นหลังการ์ด */
-        --text-primary: #2c3e50; /* สีข้อความหลัก */
-        --text-secondary: #7f8c8d; /* สีข้อความรอง */
-        --success: #27ae60; /* สีเขียวสำเร็จ */
-        --error: #e74c3c; /* สีแดงข้อผิดพลาด */
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-        --shadow-lg: 0 8px 24px rgba(52, 152, 219, 0.12);
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 20px;
+  --primary-color: #2ecc71; /* สีเขียวสดใส */
+  --primary-dark: #27ae60; /* สีเขียวเข้ม */
+  --secondary-color: #3498db; /* สีฟ้า */
+  --accent-color: #f1c40f; /* สีเหลือง */
+  --background: #ecf0f1; /* สีพื้นหลังอ่อน */
+  --card-bg: #ffffff; /* สีพื้นหลังการ์ด */
+  --text-primary: #2c3e50; /* สีข้อความหลัก */
+  --text-secondary: #7f8c8d; /* สีข้อความรอง */
+  --success: #27ae60; /* สีเขียวสำเร็จ */
+  --error: #e74c3c; /* สีแดงข้อผิดพลาด */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(52, 152, 219, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
 * {
@@ -53,11 +53,11 @@ h1 {
 }
 
 .points-info {
-  font-size: 25px;
+  font-size: 22px;
   font-weight: bold;
   margin-top: 5px;
-  color: var(--accent-color);
-  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  background-color: rgba(46, 204, 113, 0.3);
   border-radius: var(--radius-lg);
   display: inline-block;
   padding: 4px 15px;
@@ -81,6 +81,7 @@ h1 {
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
+  justify-content: space-between; /* เพิ่มบรรทัดนี้ */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   border: 1px solid rgba(105, 121, 248, 0.1);
 }
@@ -114,10 +115,18 @@ h1 {
   color: var(--primary-color);
   font-weight: bold;
   display: inline-block;
-  background-color: rgba(255, 95, 126, 0.1);
+  background-color: rgba(46, 204, 113, 0.1);
   padding: 3px 10px;
   border-radius: var(--radius-sm);
 }
+
+/* เพิ่ม CSS สำหรับ container ของคะแนนทางขวา */
+.points-container {
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
 
 .quantity-selector {
   display: flex;
@@ -310,7 +319,6 @@ h1 {
 
 /* loader */
 
-
 .dot-spinner-container {
   display: flex;
   justify-content: center;
@@ -322,8 +330,6 @@ h1 {
   width: 100vw;
   height: 100vh;
 }
-
-
 
 .dot-spinner {
   --uib-size: 2.8rem;
@@ -428,4 +434,3 @@ h1 {
     opacity: 1;
   }
 }
-
