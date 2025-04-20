@@ -81,7 +81,6 @@ h1 {
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
-  justify-content: space-between; /* เพิ่มบรรทัดนี้ */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   border: 1px solid rgba(105, 121, 248, 0.1);
 }
@@ -108,6 +107,7 @@ h1 {
   font-size: 18px;
   margin-bottom: 5px;
   color: var(--text-primary);
+  font-weight: bold;
 }
 
 .product-points {
@@ -119,14 +119,6 @@ h1 {
   padding: 3px 10px;
   border-radius: var(--radius-sm);
 }
-
-/* เพิ่ม CSS สำหรับ container ของคะแนนทางขวา */
-.points-container {
-  display: flex;
-  align-items: center;
-  margin-right: 15px;
-}
-
 
 .quantity-selector {
   display: flex;
