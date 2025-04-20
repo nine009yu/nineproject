@@ -1,20 +1,20 @@
 :root {
-  --primary-color: #ff5f7e; /* สีชมพูสดใส */
-  --primary-dark: #e63e5c; /* สีชมพูเข้ม */
-  --secondary-color: #6979f8; /* สีฟ้าม่วง */
-  --accent-color: #ffcf5c; /* สีส้มเหลือง */
-  --background: #f8f9fe; /* สีพื้นหลังอ่อน */
-  --card-bg: #ffffff; /* สีพื้นหลังการ์ด */
-  --text-primary: #32325d; /* สีข้อความหลัก */
-  --text-secondary: #6b7280; /* สีข้อความรอง */
-  --success: #00c48c; /* สีเขียวสำเร็จ */
-  --error: #ff647c; /* สีแดงข้อผิดพลาด */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 24px rgba(105, 121, 248, 0.12);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+        --primary-color: #2ecc71; /* สีเขียวสดใส */
+        --primary-dark: #27ae60; /* สีเขียวเข้ม */
+        --secondary-color: #3498db; /* สีฟ้า */
+        --accent-color: #f1c40f; /* สีเหลือง */
+        --background: #ecf0f1; /* สีพื้นหลังอ่อน */
+        --card-bg: #ffffff; /* สีพื้นหลังการ์ด */
+        --text-primary: #2c3e50; /* สีข้อความหลัก */
+        --text-secondary: #7f8c8d; /* สีข้อความรอง */
+        --success: #27ae60; /* สีเขียวสำเร็จ */
+        --error: #e74c3c; /* สีแดงข้อผิดพลาด */
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 8px 24px rgba(52, 152, 219, 0.12);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
 }
 
 * {
