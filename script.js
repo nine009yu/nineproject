@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   let url =
-    "https://script.google.com/macros/s/AKfycbwd63XhX_Zt8Zp_VREPNJWDvW4T7vFQCdP25KO1Vs9UuRV6AfSRpDBs78JaMKXj0dtq/exec";
+    "https://script.google.com/macros/s/AKfycbxAnpPeOqOJ1vxXeb1wUcVB0YsxeAjSGoRjAMhBRTTNGNpu7gFXgNW6V8xihdoI157Z/exec";
   function checkUserInSheet(userId) {
     const googleAppsScriptUrl = url; // ใส่ URL ของ Web App ที่คุณสร้าง
     fetch(`${googleAppsScriptUrl}?userId=${userId}`)
